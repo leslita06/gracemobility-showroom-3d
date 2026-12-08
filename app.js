@@ -251,7 +251,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") { modal.hidden = tr
 $("#f").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  $("#okTxt").textContent = `${f.get("date")} à ${f.get("h")}, showroom Cocody ENA. Bingo Plus ${$("#rcol").textContent}, usage ${String(f.get("u")).toLowerCase()}.`;
+  $("#okTxt").textContent = `${f.get("date")} à ${f.get("h")}, showroom Cocody ENA. Bingo Plus ${$("#rcol").textContent}, usage ${({ VTC: "VTC / taxi", Perso: "personnel", Flotte: "flotte d'entreprise" })[f.get("u")]}.`;
   $("#formView").hidden = true; $("#okView").hidden = false;
 });
 
