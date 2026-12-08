@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wuling Bingo Plus · Showroom 3D · gracemobility.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Configurez votre Wuling Bingo Plus 100 % électrique en 3D et réservez un essai au showroom de Cocody ENA.">
+<link rel="icon" href="img/g.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://gracemobilityci.io" target="_blank" rel="noopener"><img src="img/g.png" alt="" width="30" height="30"><span>gracemobility.</span></a>
+  <nav class="nav"><span>Showroom 3D</span><span class="sep">·</span><span>Cocody ENA</span></nav>
+  <a class="top-cta" href="#reserver" data-open="essai">Réserver un essai</a>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage" aria-label="Voiture en 3D">
+    <div class="stage-title">
+      <p class="eyebrow">Wuling · 100 % électrique</p>
+      <h1>Bingo Plus</h1>
+      <p class="sub">SUV urbain, 5 places</p>
+    </div>
+    <canvas id="c3d" aria-label="Modèle 3D à faire tourner"></canvas>
+    <div id="pins" class="pins"></div>
+    <div class="loader" id="loader"><div class="bar"><i id="loadbar"></i></div><span>Préparation du véhicule…</span></div>
+    <p class="hint" id="hint">Faites glisser pour tourner · pincez ou molette pour zoomer</p>
+    <div class="views" id="views" role="tablist" aria-label="Points de vue">
+      <button data-view="trois" class="on">3/4 avant</button>
+      <button data-view="profil">Profil</button>
+      <button data-view="arriere">Arrière</button>
+      <button data-view="interieur">Intérieur</button>
+    </div>
+    <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
+    <article class="card" id="card" hidden>
+      <button class="x" id="cardx" aria-label="Fermer">×</button>
+      <img id="cardimg" alt="" hidden>
+      <p class="card-k" id="cardk"></p>
+      <h3 id="cardt"></h3>
+      <p id="cardp"></p>
+      <p class="src" id="cards"></p>
+    </article>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="block">
+      <div class="row-h"><h2>Couleur</h2><span class="val" id="colname">Vert d'eau</span></div>
+      <div class="swatches" id="swatches"></div>
+      <p class="note">Toit noir contrasté sur toutes les teintes.</p>
+    </div>
+
+    <div class="block">
+      <h2>À découvrir</h2>
+      <ul class="feats" id="feats"></ul>
+    </div>
+
+    <div class="block recap" id="recap">
+      <h2>Votre configuration</h2>
+      <dl>
+        <div><dt>Modèle</dt><dd>Wuling Bingo Plus</dd></div>
+        <div><dt>Couleur</dt><dd id="rcol">Vert d'eau</dd></div>
+        <div><dt>Prix indicatif TTC</dt><dd>14 900 000 FCFA</dd></div>
+        <div><dt>Apport 20 %</dt><dd>2 980 000 FCFA</dd></div>
+        <div><dt>Financé</dt><dd>11 920 000 FCFA</dd></div>
+        <div><dt>Durée · taux</dt><dd>36 mois · 12 %/an</dd></div>
+      </dl>
+      <div class="mens">
+        <span class="lbl">Mensualité estimée</span>
+        <strong><span id="mens">≈ 395 900</span> FCFA<small>/mois</small></strong>
+        <span class="tag">Exemple</span>
+      </div>
+      <p class="note">Simulation sur hypothèses avec une banque partenaire, sous réserve d'acceptation du dossier. Chiffre exact donné par votre conseiller.</p>
+      <button class="cta" id="cta" data-open="essai">Réserver un essai</button>
+      <p class="where">Showroom Cocody ENA · essai sans engagement</p>
+    </div>
+
+    <div class="block photos">
+      <h2>En vrai</h2>
+      <div class="ph">
+        <figure><img src="img/bingo-plus-avant.jpg" alt="Wuling Bingo Plus, vue avant" loading="lazy"></figure>
+        <figure><img src="img/bingo-plus-arriere.jpg" alt="Wuling Bingo Plus, vue arrière" loading="lazy"></figure>
+        <figure><img src="img/bingo-plus-interieur.jpg" alt="Wuling Bingo Plus, planche de bord" loading="lazy"></figure>
+      </div>
+      <p class="credit">Photos réelles du Bingo Plus : JustAnotherCarDesigner, Wikimedia Commons, domaine public (CC0).</p>
+    </div>
+  </aside>
+</main>
+
+<div class="sticky" id="sticky">
+  <div><span class="lbl">Dès</span><strong>≈ 395 900 FCFA<small>/mois</small></strong><span class="tag">Exemple</span></div>
+  <button class="cta" data-open="essai">Réserver un essai</button>
+</div>
+
+<div class="modal" id="essai" hidden role="dialog" aria-modal="true" aria-labelledby="essaiT">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Fermer">×</button>
+    <div id="formView">
+      <p class="eyebrow">Showroom Cocody ENA</p>
+      <h2 id="essaiT">Réserver un essai</h2>
+      <p class="lead">Bingo Plus <span id="fcol">Vert d'eau</span> · avec un conseiller.</p>
+      <form id="f">
+        <label>Nom<input name="nom" autocomplete="name" placeholder="Ex. Serge Kouadio" required></label>
+        <label>Téléphone WhatsApp<input name="tel" inputmode="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00" required></label>
+        <div class="two">
+          <label>Date<select name="date"><option>Sam. 12/12/2026</option><option>Lun. 14/12/2026</option><option>Mar. 15/12/2026</option></select></label>
+          <label>Heure<select name="h"><option>10 h</option><option>11 h 30</option><option>15 h</option><option>16 h 30</option></select></label>
+        </div>
+        <fieldset><legend>Votre usage</legend>
+          <label class="chip"><input type="radio" name="u" value="VTC" checked><span>VTC / taxi</span></label>
+          <label class="chip"><input type="radio" name="u" value="Perso"><span>Personnel</span></label>
+          <label class="chip"><input type="radio" name="u" value="Flotte"><span>Flotte d'entreprise</span></label>
+        </fieldset>
+        <button class="cta" type="submit">Confirmer l'essai</button>
+        <p class="note">Données d'exemple : cette page n'envoie aucune information.</p>
+      </form>
+    </div>
+    <div id="okView" hidden>
+      <div class="ok-ico" aria-hidden="true">✓</div>
+      <h2>Essai réservé</h2>
+      <p class="lead" id="okTxt"></p>
+      <ul class="next">
+        <li>Confirmation par WhatsApp la veille</li>
+        <li>Simulation de financement avec la banque partenaire sur place</li>
+        <li>Venez avec votre permis de conduire</li>
+      </ul>
+      <button class="ghost" data-close>Revenir au véhicule</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p><strong>Données d'exemple.</strong> Prix, apport, taux et mensualité sont des hypothèses à confirmer par gracemobility. et la banque partenaire. Caractéristiques : fiche Wuling Bingo Plus (Wikipédia, données constructeur, cycle chinois CLTC), à confirmer pour la version vendue en Côte d'Ivoire. Teintes présentées à titre indicatif.</p>
+  <p>Modèle 3D d'illustration, de gabarit proche (SUV urbain compact, aucun modèle libre du Bingo Plus disponible) : « 2023 Honda WR-VRS » par <a href="https://sketchfab.com/tonielpro520" target="_blank" rel="noopener">tonielpro520</a> (<a href="https://sketchfab.com/3d-models/2023-honda-wr-vrs-7a93db5cac864d92b3656c677416be22" target="_blank" rel="noopener">Sketchfab</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; allégé, sigles retirés, teintes modifiées. Photos du Bingo Plus : JustAnotherCarDesigner, <a href="https://commons.wikimedia.org/wiki/File:Wuling_Bingo_SUV_001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0.</p>
+</footer>
+
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>
